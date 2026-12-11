@@ -4,9 +4,11 @@
   "private": true,
   "main": "expo-router/entry",
   "scripts": {
-    "start": "expo start",
-    "android": "expo start --android",
-    "ios": "expo start --ios",
+    "start": "expo start --go",
+    "android": "expo start --android --go",
+    "ios": "expo start --ios --go",
+    "start:dev-client": "expo start --dev-client",
+
     "lint": "expo lint",
     "lint:fix": "expo lint --fix",
     "format": "prettier --write .",
@@ -14,11 +16,21 @@
     "typecheck": "tsc --noEmit",
     "doctor": "npx expo-doctor",
     "export:android": "expo export --platform android",
-    "export:ios": "expo export --platform ios"
+    "export:ios": "expo export --platform ios",
+    "eas:config": "npx eas-cli@latest config --profile production --platform ios --non-interactive",
+    "build:ios:dev": "npx eas-cli@latest build --platform ios --profile development",
+    "build:ios:preview": "npx eas-cli@latest build --platform ios --profile preview",
+    "build:ios:prod": "npx eas-cli@latest build --platform ios --profile production",
+    "build:android:dev": "npx eas-cli@latest build --platform android --profile development",
+    "build:android:preview": "npx eas-cli@latest build --platform android --profile preview",
+    "build:android:prod": "npx eas-cli@latest build --platform android --profile production",
+    "submit:ios": "npx eas-cli@latest submit --platform ios --profile production --latest",
+    "submit:android": "npx eas-cli@latest submit --platform android --profile production --latest"
   },
   "dependencies": {
     "expo": "~58.1.2",
     "expo-constants": "~58.0.16",
+    "expo-dev-client": "~58.0.22",
     "expo-device": "~58.0.5",
     "expo-font": "~58.0.12",
     "expo-linking": "~58.0.17",

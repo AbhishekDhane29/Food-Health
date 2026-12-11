@@ -33,6 +33,13 @@ Thumbs.db
 .env
 .env*.local
 
+# store / signing secrets (never commit)
+secrets/
+*.p8
+google-services.json
+GoogleService-Info.plist
+*-service-account.json
+
 # typescript
 *.tsbuildinfo
 
