@@ -30,9 +30,10 @@ export default function RootLayout() {
   });
 
   // Expo Router uses Error Boundaries to catch errors in the navigation tree.
+  // Skip throwing on unsupported devices — that screen does not need custom fonts.
   useEffect(() => {
-    if (error) throw error;
-  }, [error]);
+    if (error && unsupportedReason == null) throw error;
+  }, [error, unsupportedReason]);
 
   useEffect(() => {
     // Always dismiss the splash once fonts settle (or fail), including on
