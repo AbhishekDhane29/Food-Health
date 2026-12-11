@@ -55,10 +55,13 @@ Change these **before** the first production build if you want a different rever
 ## Run
 
 ```bash
-npm start          # Metro + Expo Dev Tools
-npm run ios        # open iOS simulator / device
-npm run android    # open Android emulator / device
+npm start                 # Metro targeting Expo Go (--go)
+npm run ios               # iOS simulator / device via Expo Go
+npm run android           # Android emulator / device via Expo Go
+npm run start:dev-client  # Metro for an installed EAS development client build
 ```
+
+`expo-dev-client` is installed for EAS `development` builds. Default `start` / `ios` / `android` scripts pass `--go` so day-to-day work still opens in **Expo Go**. Use `start:dev-client` only after installing a development-client binary (`npm run build:ios:dev` / `build:android:dev`).
 
 Scan the QR code with Expo Go on a phone. Portrait-only; **phones only** (no tablets, no web):
 
