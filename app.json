@@ -31,8 +31,10 @@
           "resizeMode": "contain",
           "backgroundColor": "#ffffff"
         }
-      ]
+      ],
+      "./plugins/withPhoneOnlyAndroid.js"
     ],
+
     "experiments": {
       "typedRoutes": true
     }

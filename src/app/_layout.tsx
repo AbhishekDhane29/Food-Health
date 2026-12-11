@@ -5,7 +5,7 @@ import { useEffect } from 'react';
 import 'react-native-reanimated';
 
 import { useColorScheme } from '@/components/useColorScheme';
-import { assertNativeMobile } from '@/lib/platform';
+import { assertPhoneOnly } from '@/lib/platform';
 import { getThemeColors } from '@/theme';
 
 export {
@@ -22,7 +22,7 @@ export const unstable_settings = {
 SplashScreen.preventAutoHideAsync();
 
 export default function RootLayout() {
-  assertNativeMobile();
+  assertPhoneOnly();
 
   const [loaded, error] = useFonts({
     SpaceMono: require('../../assets/fonts/SpaceMono-Regular.ttf'),

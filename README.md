@@ -42,7 +42,11 @@ npm run ios        # open iOS simulator / device
 npm run android    # open Android emulator / device
 ```
 
-Scan the QR code with Expo Go on a phone. Portrait-only; tablets are not supported (`ios.supportsTablet: false`, `platforms: ["ios","android"]`).
+Scan the QR code with Expo Go on a phone. Portrait-only; **phones only** (no tablets, no web):
+
+- iOS: `ios.supportsTablet: false`
+- Android: config plugin sets `<supports-screens>` (`large`/`xlarge` off, `largestWidthLimitDp=600`) for store filtering; runtime also rejects `DeviceType.TABLET`
+- Platforms: `["ios","android"]` only
 
 ## Quality checks
 
