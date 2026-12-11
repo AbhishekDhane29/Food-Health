@@ -1,6 +1,8 @@
 import { DeviceType, deviceType } from 'expo-device';
 import { Platform } from 'react-native';
 
+export type UnsupportedDeviceReason = 'web' | 'tablet' | 'other';
+
 /** Native mobile OS targets for this app (not web). */
 export const isNativeMobileOs = Platform.OS === 'ios' || Platform.OS === 'android';
 
@@ -10,23 +12,29 @@ export const isNativeMobileOs = Platform.OS === 'ios' || Platform.OS === 'androi
  * those are treated as allowed so bundling/export can proceed.
  */
 export function isSupportedPhoneDevice(): boolean {
-  if (!isNativeMobileOs) {
-    return false;
-  }
-
-  if (deviceType == null || deviceType === DeviceType.UNKNOWN) {
-    return true;
-  }
-
-  return deviceType === DeviceType.PHONE;
+  return getUnsupportedDeviceReason() == null;
 }
 
-export function assertPhoneOnly(): void {
+/** Returns why the current device is unsupported, or null when the app may run. */
+export function getUnsupportedDeviceReason(): UnsupportedDeviceReason | null {
   if (!isNativeMobileOs) {
-    throw new Error('Food-Health only supports iOS and Android phone builds.');
+    return Platform.OS === 'web' ? 'web' : 'other';
   }
 
   if (deviceType === DeviceType.TABLET) {
-    throw new Error('Food-Health is phone-only; tablets are not supported.');
+    return 'tablet';
+  }
+
+  return null;
+}
+
+export function unsupportedDeviceMessage(reason: UnsupportedDeviceReason): string {
+  switch (reason) {
+    case 'tablet':
+      return 'Food-Health is built for phones only. Tablets are not supported.';
+    case 'web':
+      return 'Food-Health is a mobile app for iOS and Android phones. Web is not supported.';
+    default:
+      return 'Food-Health only supports iOS and Android phone builds.';
   }
 }

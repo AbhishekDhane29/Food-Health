@@ -4,8 +4,9 @@ import * as SplashScreen from 'expo-splash-screen';
 import { useEffect } from 'react';
 import 'react-native-reanimated';
 
+import { UnsupportedDevice } from '@/components/UnsupportedDevice';
 import { useColorScheme } from '@/components/useColorScheme';
-import { assertPhoneOnly } from '@/lib/platform';
+import { getUnsupportedDeviceReason } from '@/lib/platform';
 import { getThemeColors } from '@/theme';
 
 export {
@@ -22,7 +23,7 @@ export const unstable_settings = {
 SplashScreen.preventAutoHideAsync();
 
 export default function RootLayout() {
-  assertPhoneOnly();
+  const unsupportedReason = getUnsupportedDeviceReason();
 
   const [loaded, error] = useFonts({
     SpaceMono: require('../../assets/fonts/SpaceMono-Regular.ttf'),
@@ -34,10 +35,16 @@ export default function RootLayout() {
   }, [error]);
 
   useEffect(() => {
-    if (loaded) {
+    // Always dismiss the splash once fonts settle (or fail), including on
+    // unsupported devices, so rejection UI is never covered by a stuck splash.
+    if (loaded || error || unsupportedReason != null) {
       SplashScreen.hideAsync();
     }
-  }, [loaded]);
+  }, [loaded, error, unsupportedReason]);
+
+  if (unsupportedReason != null) {
+    return <UnsupportedDevice reason={unsupportedReason} />;
+  }
 
   if (!loaded) {
     return null;
