@@ -1,0 +1,15 @@
+node_modules
+.expo
+dist
+web-build
+coverage
+package-lock.json
+.cursor/skills
+assets
+*.png
+*.jpg
+*.jpeg
+*.gif
+*.webp
+*.ttf
+*.otf
