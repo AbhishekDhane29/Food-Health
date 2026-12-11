@@ -10,7 +10,7 @@
     "platforms": ["ios", "android"],
     "ios": {
       "supportsTablet": false,
-      "bundleIdentifier": "com.foodhealth.app"
+      "bundleIdentifier": "com.abhishekdhane.foodhealth"
     },
     "android": {
       "adaptiveIcon": {
@@ -20,7 +20,7 @@
         "monochromeImage": "./assets/images/android-icon-monochrome.png"
       },
       "predictiveBackGestureEnabled": false,
-      "package": "com.foodhealth.app"
+      "package": "com.abhishekdhane.foodhealth"
     },
     "plugins": [
       "expo-router",
@@ -34,7 +34,6 @@
       ],
       "./plugins/withPhoneOnlyAndroid.js"
     ],
-
     "experiments": {
       "typedRoutes": true
     }
